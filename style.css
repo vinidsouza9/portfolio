@@ -69,17 +69,6 @@ nav a.contact { color: var(--on-color); background: var(--fill); padding: 9px 18
 .portrait img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 8px var(--card), var(--shadow-up); }
 .role { font: 500 15px/1.6 "JetBrains Mono", ui-monospace, monospace; color: var(--accent); }
 h1 { font-size: clamp(31px, 3.8vw, 46px); line-height: 1.15; letter-spacing: -.026em; font-weight: 700; margin: 10px 0 16px; text-wrap: balance; }
-/* The headline letters hop one after another. script.js starts it on load and on hover. */
-.read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.word, .word span { display: inline-block; }
-.word { white-space: nowrap; }
-.hop .word span { animation: hop 1.5s calc(var(--n) * 55ms) 2 both; }
-@keyframes hop {
-  0%, 34%, 100% { transform: none; }
-  8% { transform: scale(1.06, .92); }
-  18% { transform: translateY(-.2em) scale(.98, 1.04); }
-  28% { transform: scale(1.03, .96); }
-}
 .lead { color: var(--soft); font-size: 17px; line-height: 1.7; max-width: 66ch; text-wrap: pretty; }
 .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 18px 24px; }
 .facts > div { display: grid; grid-template-columns: 44px auto; column-gap: 11px; white-space: nowrap; }
@@ -141,4 +130,4 @@ h1 { font-size: clamp(31px, 3.8vw, 46px); line-height: 1.15; letter-spacing: -.0
 footer { text-align: center; padding: 0 20px 36px; font-size: 15px; color: var(--soft); }
 .heart { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; fill: var(--accent); }
 
-@media (prefers-reduced-motion: reduce) { .hop .word span { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
