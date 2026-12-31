@@ -40,5 +40,15 @@
   addEventListener("resize", updateProgress);
   updateProgress();
 
+  // The headline letters hop when the page opens, and again when someone points at or taps the headline.
+  const hello = document.getElementById("hello");
+  if (hello) {
+    const lastLetter = hello.querySelector(".word:last-child span:last-child");
+    const hop = () => hello.classList.add("hop");
+    lastLetter.addEventListener("animationend", () => hello.classList.remove("hop"));
+    hello.addEventListener("pointerenter", hop);
+    hop();
+  }
+
   updateButton();
 })();
